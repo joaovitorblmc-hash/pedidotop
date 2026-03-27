@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de namoro 💖</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #c71d34;
+      color: #312121;
+      text-align: center;
+      margin: 0;
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .welcome {
+      max-width: 720px;
+      margin: auto;
+      background: #ca6c6c;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #af1313;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #sim {
+      background-color: #28a745;
+      color: white;
+    }
+
+    #sim:hover {
+      background-color: #218838;
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background-color: #6c757d;
+      color: white;
+      position: absolute;
+      left: 60%;
+      top: 50px;
+    }
+
+    .mensagem {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* corações */
+    .heart {
+      position: absolute;
+      color: white;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="welcome">
+    <h1>Tua escolha é muito importante 💖</h1>
+
+    <p>Então pensa direitinho antes de decidir...</p>
+    <p>Porque depois dessa escolha, tua vida pode melhorar MUITO 😏</p>
+    <p>E olha… oportunidade dessa não aparece sempre não 👀</p>
+
+    <h2>Quer namorar comigo? 💍</h2>
+
+    <div class="buttons">
+      <button id="sim" onclick="respostaSim()">Sim, óbvio 💖</button>
+      <button id="nao" onmouseover="fugir()">Não 😢</button>
+    </div>
+
+    <div class="mensagem" id="mensagemFinal">
+      Eu já sabia 😍💖
+    </div>
+  </div>
+
+  <script>
+    function respostaSim() {
+      document.getElementById("mensagemFinal").style.display = "block";
+    }
+
+    function fugir() {
+      const botao = document.getElementById("nao");
+      const x = Math.random() * 300;
+      const y = Math.random() * 100;
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(criarCoracao, 400);
+  </script>
+</body>
+</html>
